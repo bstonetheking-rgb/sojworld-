@@ -3,11 +3,17 @@ export const COMPANY_INFO = {
   shortName: 'SOJWORLD',
   address:
     'Road 4, Oreofe Estate, Elewi Odo, Lagelu, Iwo Road, Monatan, Akobo, Ibadan, Oyo State, Nigeria.',
-  phone: '+234 808 100 6020',
-  phoneHref: 'tel:+2348081006020',
-  whatsappBase: 'https://wa.me/2348081006020',
+  phone: '+2348059405025',
+  phoneHref: 'tel:+2348059405025',
+  secondaryPhone: '+2349068602029',
+  secondaryPhoneHref: 'tel:+2349068602029',
+  phones: [
+    { display: '+2348059405025', href: 'tel:+2348059405025' },
+    { display: '+2349068602029', href: 'tel:+2349068602029' },
+  ],
+  whatsappBase: 'https://wa.me/2348059405025',
   whatsappPrefilled:
-    'https://wa.me/2348081006020?text=Hello%20Sojworld%20International%20Logistics%20LTD%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20logistics%20services.',
+    'https://wa.me/2348059405025?text=Hello%20Sojworld%20International%20Logistics%20LTD%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20logistics%2C%20warehousing%2C%20and%20merchandise%20services.',
 };
 
 export const IMAGES = {
@@ -230,26 +236,55 @@ export const SERVICES = [
     category: 'supply-chain',
     image: IMAGES.warehouseLogistics,
     shortDescription:
-      'Organized cargo storage, inventory staging, cross-docking, and scheduled regional distribution for commercial freight.',
+      'Secure commercial warehousing, inventory storage, cross-docking, and scheduled regional distribution for cargo and wholesale stock.',
     fullDescription:
-      'Our warehousing and distribution support gives businesses a disciplined staging point for inbound containers, palletized stock, and regional order fulfillment across Ibadan and surrounding commercial corridors.',
+      'Sojworld International Logistics LTD operates structured warehousing and distribution solutions for businesses needing dependable inventory holding, container devanning, and regional order fulfillment across Ibadan and commercial corridors nationwide.',
     highlights: [
-      'Clean, organized pallet racking and bulk floor storage for commercial inventory',
+      'Clean, organized pallet racking and bulk floor storage for commercial inventory and merchandise',
       'Cross-docking and container devanning for rapid regional redistribution',
-      'Inbound receiving inspection, SKU tallying, and dispatch staging',
-      'Scheduled regional delivery runs coordinated from storage to retail or wholesale buyers',
+      'Inbound receiving inspection, SKU tallying, stock control, and dispatch staging',
+      'Scheduled regional delivery runs coordinated from warehouse bays to retail or wholesale buyers',
     ],
     cargoTypes: [
-      'Palletized consumer goods & wholesale stock',
+      'Palletized consumer goods & wholesale merchandise',
       'Seasonal commercial inventory & buffer stock',
       'Import consignments awaiting regional split-delivery',
       'Export lots staged for container consolidation',
     ],
     leadSteps: [
-      'Inbound receiving, tallying & bay assignment',
-      'Organized pallet storage or cross-dock sorting',
+      'Inbound receiving, tallying & warehouse bay assignment',
+      'Organized pallet storage, stock logging, or cross-dock sorting',
       'Order picking, repacking & dispatch manifest prep',
       'Scheduled road distribution to final recipients',
+    ],
+  },
+  {
+    slug: 'merchandise-supply',
+    title: 'Merchandise & Commercial Supply',
+    displayTitle: 'MERCHANDISE & SUPPLY',
+    category: 'supply-chain',
+    image: IMAGES.warehouseLogistics,
+    shortDescription:
+      'Commercial merchandise sourcing, wholesale stock handling, consolidation, and coordinated trade distribution for growing businesses.',
+    fullDescription:
+      'Alongside freight transportation and warehousing, Sojworld International Logistics LTD supports commercial merchandise operations—handling bulk trade goods, wholesale procurement logistics, inventory staging, and reliable delivery to retailers and institutional buyers.',
+    highlights: [
+      'Wholesale merchandise procurement logistics and supplier consolidation',
+      'Quality inspection, batch sorting, repackaging, and commercial labeling',
+      'Integrated warehouse holding linked directly to regional delivery schedules',
+      'Seamless inbound import and domestic distribution support for commercial merchandise',
+    ],
+    cargoTypes: [
+      'Fast-moving consumer goods (FMCG) & retail stock',
+      'Wholesale trade merchandise & packaged products',
+      'Corporate supplies & commercial equipment orders',
+      'Consolidated multi-vendor merchandise shipments',
+    ],
+    leadSteps: [
+      'Merchandise order specification & supplier coordination',
+      'Receiving inspection, sorting & inventory verification',
+      'Warehouse staging or direct route consolidation',
+      'Delivered fulfillment to commercial buyers and outlets',
     ],
   },
 ];
@@ -263,9 +298,9 @@ export const WHY_CHOOSE_ITEMS = [
   },
   {
     number: '02',
-    title: 'Multi-Modal Freight Reach',
+    title: 'Multi-Modal & Warehousing',
     description:
-      'Flexible routing across charter air freight, FCL/LCL ocean containers, and overland haulage tailored to your cargo size, urgency, and budget.',
+      'Flexible routing across air freight, ocean containers, overland haulage, commercial warehousing, and merchandise distribution tailored to your cargo and inventory needs.',
   },
   {
     number: '03',

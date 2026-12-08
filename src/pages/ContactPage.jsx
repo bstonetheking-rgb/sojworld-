@@ -79,8 +79,8 @@ export default function ContactPage() {
           LET&apos;S MOVE YOUR CARGO
         </h1>
         <p className="mt-4 text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
-          Reach {COMPANY_INFO.name} directly for cargo scheduling, freight forwarding support, and
-          shipment enquiries.
+          Reach {COMPANY_INFO.name} directly for cargo scheduling, freight forwarding,
+          warehousing, commercial merchandise supply, and shipment enquiries.
         </p>
       </section>
 
@@ -113,14 +113,19 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#0879D1]">
-                    Phone Number
+                    Phone Numbers
                   </p>
-                  <a
-                    href={COMPANY_INFO.phoneHref}
-                    className="mt-1 inline-block text-base font-semibold text-[#09264A] hover:text-[#0879D1] tabular-nums"
-                  >
-                    {COMPANY_INFO.phone}
-                  </a>
+                  <div className="mt-1 flex flex-col gap-1">
+                    {COMPANY_INFO.phones.map((item) => (
+                      <a
+                        key={item.display}
+                        href={item.href}
+                        className="inline-block text-base font-semibold text-[#09264A] hover:text-[#0879D1] tabular-nums"
+                      >
+                        {item.display}
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -297,13 +302,16 @@ export default function ContactPage() {
                       <MessageCircle className="w-4 h-4" />
                       <span>Send Enquiry via WhatsApp</span>
                     </a>
-                    <a
-                      href={COMPANY_INFO.phoneHref}
-                      className="inline-flex items-center gap-2 bg-[#09264A] hover:bg-[#001A38] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-[8px] transition-colors tabular-nums"
-                    >
-                      <Phone className="w-4 h-4 text-[#FFD329]" />
-                      <span>Call {COMPANY_INFO.phone}</span>
-                    </a>
+                    {COMPANY_INFO.phones.map((item) => (
+                      <a
+                        key={item.display}
+                        href={item.href}
+                        className="inline-flex items-center gap-2 bg-[#09264A] hover:bg-[#001A38] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-[8px] transition-colors tabular-nums"
+                      >
+                        <Phone className="w-4 h-4 text-[#FFD329]" />
+                        <span>Call {item.display}</span>
+                      </a>
+                    ))}
                   </div>
                 </div>
               </div>

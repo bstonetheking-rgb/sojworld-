@@ -11,7 +11,13 @@ const QUICK_LINKS = [
   { label: 'Request a Quote', to: '/quote' },
 ];
 
-const FOOTER_SERVICES = SERVICES.slice(0, 5);
+const FOOTER_SERVICES = [
+  SERVICES[0],
+  SERVICES[1],
+  SERVICES[2],
+  SERVICES[7],
+  SERVICES[8],
+].filter(Boolean);
 
 export default function Footer() {
   return (
@@ -26,8 +32,8 @@ export default function Footer() {
             {COMPANY_INFO.name}
           </Link>
           <p className="text-sm leading-relaxed text-white/75 max-w-sm">
-            Reliable logistics and cargo transportation solutions designed to move your business
-            forward.
+            Reliable logistics, cargo transportation, warehousing, and commercial merchandise
+            solutions designed to move your business forward.
           </p>
           <div className="mt-6">
             <Link
@@ -84,13 +90,20 @@ export default function Footer() {
             Contact Information
           </h3>
           <div className="space-y-4 text-sm text-white/80">
-            <a
-              href={COMPANY_INFO.phoneHref}
-              className="flex items-start gap-3 hover:text-[#FFD329] transition-colors"
-            >
+            <div className="flex items-start gap-3">
               <Phone className="w-4 h-4 text-[#FFD329] mt-0.5 shrink-0" />
-              <span className="tabular-nums font-medium">{COMPANY_INFO.phone}</span>
-            </a>
+              <div className="flex flex-col gap-1">
+                {COMPANY_INFO.phones.map((item) => (
+                  <a
+                    key={item.display}
+                    href={item.href}
+                    className="tabular-nums font-medium hover:text-[#FFD329] transition-colors"
+                  >
+                    {item.display}
+                  </a>
+                ))}
+              </div>
+            </div>
             <div className="flex items-start gap-3">
               <MapPin className="w-4 h-4 text-[#FFD329] mt-1 shrink-0" />
               <span className="leading-relaxed">{COMPANY_INFO.address}</span>

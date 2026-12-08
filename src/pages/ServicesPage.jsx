@@ -34,9 +34,9 @@ export default function ServicesPage() {
               OUR LOGISTICS SOLUTIONS
             </h1>
             <p className="mt-4 text-sm sm:text-base text-[#09264A]/75 leading-relaxed">
-              Sojworld International Logistics LTD delivers structured air, ocean, road, and
-              port-to-warehouse freight operations tailored for commercial importers, exporters, and
-              regional businesses.
+              Sojworld International Logistics LTD delivers structured air, ocean, road,
+              warehousing, commercial merchandise supply, and port-to-warehouse freight operations
+              tailored for importers, exporters, and growing businesses.
             </p>
           </div>
 
@@ -77,9 +77,9 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 8 Image-Based Service Cards Grid */}
+      {/* Service Cards Grid */}
       <section aria-label="Services Directory" className="mt-8 sm:mt-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {visibleServices.map((service) => (
             <article
               key={service.slug}

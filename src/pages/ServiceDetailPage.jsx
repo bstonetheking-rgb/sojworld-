@@ -71,13 +71,16 @@ export default function ServiceDetailPage() {
               <span>Request Quote for {service.title}</span>
               <ChevronRight className="w-4 h-4" strokeWidth={2.5} />
             </Link>
-            <a
-              href={COMPANY_INFO.phoneHref}
-              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-5 py-3.5 rounded-[10px] transition-colors whitespace-nowrap tabular-nums"
-            >
-              <Phone className="w-4 h-4 text-[#FFD329]" />
-              <span>{COMPANY_INFO.phone}</span>
-            </a>
+            {COMPANY_INFO.phones.map((item) => (
+              <a
+                key={item.display}
+                href={item.href}
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-5 py-3.5 rounded-[10px] transition-colors whitespace-nowrap tabular-nums"
+              >
+                <Phone className="w-4 h-4 text-[#FFD329]" />
+                <span>{item.display}</span>
+              </a>
+            ))}
           </div>
         </div>
 

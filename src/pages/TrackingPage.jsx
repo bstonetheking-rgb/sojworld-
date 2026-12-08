@@ -222,13 +222,16 @@ export default function TrackingPage() {
                 >
                   <span>Verify via WhatsApp</span>
                 </a>
-                <a
-                  href={COMPANY_INFO.phoneHref}
-                  className="inline-flex items-center gap-2 bg-[#09264A] hover:bg-[#001A38] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-[8px] transition-colors tabular-nums"
-                >
-                  <Phone className="w-4 h-4 text-[#FFD329]" />
-                  <span>{COMPANY_INFO.phone}</span>
-                </a>
+                {COMPANY_INFO.phones.map((item) => (
+                  <a
+                    key={item.display}
+                    href={item.href}
+                    className="inline-flex items-center gap-2 bg-[#09264A] hover:bg-[#001A38] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-[8px] transition-colors tabular-nums"
+                  >
+                    <Phone className="w-4 h-4 text-[#FFD329]" />
+                    <span>{item.display}</span>
+                  </a>
+                ))}
               </div>
             </div>
           )}

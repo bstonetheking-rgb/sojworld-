@@ -25,6 +25,8 @@ const INITIAL_QUOTE = {
 
 const CARGO_TYPES = [
   'General Commercial Goods',
+  'Wholesale & Retail Merchandise',
+  'Warehoused Inventory / Palletized Stock',
   'Containerized Cargo (FCL / LCL)',
   'Industrial Machinery & Equipment',
   'Electronics & High-Value Parcels',
@@ -374,13 +376,16 @@ export default function QuotePage() {
                       <MessageCircle className="w-4 h-4" />
                       <span>Submit Quote via WhatsApp</span>
                     </a>
-                    <a
-                      href={COMPANY_INFO.phoneHref}
-                      className="inline-flex items-center gap-2 bg-[#09264A] hover:bg-[#001A38] text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-[8px] transition-colors tabular-nums"
-                    >
-                      <Phone className="w-4 h-4 text-[#FFD329]" />
-                      <span>Call {COMPANY_INFO.phone}</span>
-                    </a>
+                    {COMPANY_INFO.phones.map((item) => (
+                      <a
+                        key={item.display}
+                        href={item.href}
+                        className="inline-flex items-center gap-2 bg-[#09264A] hover:bg-[#001A38] text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-[8px] transition-colors tabular-nums"
+                      >
+                        <Phone className="w-4 h-4 text-[#FFD329]" />
+                        <span>Call {item.display}</span>
+                      </a>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -394,15 +399,23 @@ export default function QuotePage() {
             Direct Quote Desk
           </h2>
           <p className="text-sm text-[#09264A]/75 leading-relaxed">
-            Need immediate rate guidance for urgent air cargo, FCL containers, or road haulage from
-            Ibadan? Speak directly with {COMPANY_INFO.name}.
+            Need immediate rate guidance for urgent air cargo, FCL containers, road haulage,
+            warehousing, or commercial merchandise? Speak directly with {COMPANY_INFO.name}.
           </p>
           <div className="rounded-[12px] bg-white border border-[#09264A]/10 p-5 space-y-3 text-sm">
             <div>
-              <span className="text-xs font-semibold uppercase text-[#0879D1]">Phone</span>
-              <p className="mt-0.5 font-semibold text-[#09264A] tabular-nums">
-                {COMPANY_INFO.phone}
-              </p>
+              <span className="text-xs font-semibold uppercase text-[#0879D1]">Phone Numbers</span>
+              <div className="mt-1 flex flex-col gap-1">
+                {COMPANY_INFO.phones.map((item) => (
+                  <a
+                    key={item.display}
+                    href={item.href}
+                    className="font-semibold text-[#09264A] hover:text-[#0879D1] tabular-nums"
+                  >
+                    {item.display}
+                  </a>
+                ))}
+              </div>
             </div>
             <div>
               <span className="text-xs font-semibold uppercase text-[#0879D1]">Office</span>

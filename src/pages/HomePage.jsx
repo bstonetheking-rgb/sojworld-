@@ -26,8 +26,8 @@ import {
 const SOLUTION_SLUGS = [
   'road-transportation',
   'cargo-handling',
-  'freight-forwarding',
   'warehousing-distribution',
+  'merchandise-supply',
 ];
 
 export default function HomePage() {
@@ -225,7 +225,7 @@ export default function HomePage() {
             to="/services"
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#0879D1] hover:text-[#09264A] transition-colors whitespace-nowrap shrink-0"
           >
-            <span>Explore All 8 Services</span>
+            <span>Explore All {SERVICES.length} Services</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -371,14 +371,19 @@ export default function HomePage() {
                 <MapPin className="w-5 h-5 text-[#0879D1] shrink-0 mt-0.5" />
                 <span>{COMPANY_INFO.address}</span>
               </div>
-              <div className="flex items-center gap-3">
-                <Phone className="w-5 h-5 text-[#0879D1] shrink-0" />
-                <a
-                  href={COMPANY_INFO.phoneHref}
-                  className="font-semibold text-[#09264A] hover:text-[#0879D1] tabular-nums"
-                >
-                  {COMPANY_INFO.phone}
-                </a>
+              <div className="flex items-start gap-3">
+                <Phone className="w-5 h-5 text-[#0879D1] shrink-0 mt-0.5" />
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  {COMPANY_INFO.phones.map((item) => (
+                    <a
+                      key={item.display}
+                      href={item.href}
+                      className="font-semibold text-[#09264A] hover:text-[#0879D1] tabular-nums"
+                    >
+                      {item.display}
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
