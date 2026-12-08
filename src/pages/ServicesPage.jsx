@@ -35,8 +35,8 @@ export default function ServicesPage() {
             </h1>
             <p className="mt-4 text-sm sm:text-base text-[#09264A]/75 leading-relaxed">
               Sojworld International Logistics LTD delivers structured air, ocean, road,
-              warehousing, commercial merchandise supply, and port-to-warehouse freight operations
-              tailored for importers, exporters, and growing businesses.
+              warehousing, general merchandise, and port-to-warehouse freight operations tailored
+              for importers, exporters, and growing businesses.
             </p>
           </div>
 

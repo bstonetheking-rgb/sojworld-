@@ -11,9 +11,11 @@ export const COMPANY_INFO = {
     { display: '+2348059405025', href: 'tel:+2348059405025' },
     { display: '+2349068602029', href: 'tel:+2349068602029' },
   ],
+  email: 'sojworldintlogltd@gmail.com',
+  emailHref: 'mailto:sojworldintlogltd@gmail.com',
   whatsappBase: 'https://wa.me/2348059405025',
   whatsappPrefilled:
-    'https://wa.me/2348059405025?text=Hello%20Sojworld%20International%20Logistics%20LTD%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20logistics%2C%20warehousing%2C%20and%20merchandise%20services.',
+    'https://wa.me/2348059405025?text=Hello%20Sojworld%20International%20Logistics%20LTD%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20logistics%2C%20warehousing%2C%20and%20general%20merchandise%20services.',
 };
 
 export const IMAGES = {
@@ -259,29 +261,29 @@ export const SERVICES = [
     ],
   },
   {
-    slug: 'merchandise-supply',
-    title: 'Merchandise & Commercial Supply',
-    displayTitle: 'MERCHANDISE & SUPPLY',
+    slug: 'general-merchandise',
+    title: 'General Merchandise',
+    displayTitle: 'GENERAL MERCHANDISE',
     category: 'supply-chain',
     image: IMAGES.warehouseLogistics,
     shortDescription:
-      'Commercial merchandise sourcing, wholesale stock handling, consolidation, and coordinated trade distribution for growing businesses.',
+      'General merchandise sourcing, wholesale stock handling, consolidation, and coordinated trade distribution for growing businesses.',
     fullDescription:
-      'Alongside freight transportation and warehousing, Sojworld International Logistics LTD supports commercial merchandise operations—handling bulk trade goods, wholesale procurement logistics, inventory staging, and reliable delivery to retailers and institutional buyers.',
+      'Alongside freight transportation and warehousing, Sojworld International Logistics LTD handles general merchandise operations—coordinating bulk trade goods, wholesale procurement logistics, inventory staging, and reliable delivery to retailers and institutional buyers.',
     highlights: [
-      'Wholesale merchandise procurement logistics and supplier consolidation',
+      'General merchandise procurement logistics and supplier consolidation',
       'Quality inspection, batch sorting, repackaging, and commercial labeling',
       'Integrated warehouse holding linked directly to regional delivery schedules',
-      'Seamless inbound import and domestic distribution support for commercial merchandise',
+      'Seamless inbound import and domestic distribution support for general merchandise',
     ],
     cargoTypes: [
       'Fast-moving consumer goods (FMCG) & retail stock',
-      'Wholesale trade merchandise & packaged products',
+      'General wholesale merchandise & packaged products',
       'Corporate supplies & commercial equipment orders',
-      'Consolidated multi-vendor merchandise shipments',
+      'Consolidated multi-vendor general merchandise shipments',
     ],
     leadSteps: [
-      'Merchandise order specification & supplier coordination',
+      'General merchandise specification & supplier coordination',
       'Receiving inspection, sorting & inventory verification',
       'Warehouse staging or direct route consolidation',
       'Delivered fulfillment to commercial buyers and outlets',
@@ -300,7 +302,7 @@ export const WHY_CHOOSE_ITEMS = [
     number: '02',
     title: 'Multi-Modal & Warehousing',
     description:
-      'Flexible routing across air freight, ocean containers, overland haulage, commercial warehousing, and merchandise distribution tailored to your cargo and inventory needs.',
+      'Flexible routing across air freight, ocean containers, overland haulage, warehousing, and general merchandise distribution tailored to your cargo and inventory needs.',
   },
   {
     number: '03',

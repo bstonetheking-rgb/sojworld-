@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Phone, MapPin, ArrowUpRight } from 'lucide-react';
+import { Phone, MapPin, Mail, ArrowUpRight } from 'lucide-react';
 import { COMPANY_INFO, SERVICES } from '../data/logisticsData';
 
 const QUICK_LINKS = [
@@ -32,7 +32,7 @@ export default function Footer() {
             {COMPANY_INFO.name}
           </Link>
           <p className="text-sm leading-relaxed text-white/75 max-w-sm">
-            Reliable logistics, cargo transportation, warehousing, and commercial merchandise
+            Reliable logistics, cargo transportation, warehousing, and general merchandise
             solutions designed to move your business forward.
           </p>
           <div className="mt-6">
@@ -104,6 +104,13 @@ export default function Footer() {
                 ))}
               </div>
             </div>
+            <a
+              href={COMPANY_INFO.emailHref}
+              className="flex items-start gap-3 hover:text-[#FFD329] transition-colors break-all"
+            >
+              <Mail className="w-4 h-4 text-[#FFD329] mt-0.5 shrink-0" />
+              <span className="font-medium">{COMPANY_INFO.email}</span>
+            </a>
             <div className="flex items-start gap-3">
               <MapPin className="w-4 h-4 text-[#FFD329] mt-1 shrink-0" />
               <span className="leading-relaxed">{COMPANY_INFO.address}</span>

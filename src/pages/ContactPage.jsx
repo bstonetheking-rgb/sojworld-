@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Phone, MapPin, MessageCircle, AlertCircle, CheckCircle2, Send } from 'lucide-react';
+import { Phone, MapPin, Mail, MessageCircle, AlertCircle, CheckCircle2, Send } from 'lucide-react';
 import PageShell from '../components/PageShell';
 import { COMPANY_INFO, SERVICES } from '../data/logisticsData';
 
@@ -68,6 +68,20 @@ export default function ContactPage() {
     return `${COMPANY_INFO.whatsappBase}?text=${encodeURIComponent(text)}`;
   };
 
+  const buildEmailLink = (data) => {
+    const subject = `Logistics Enquiry - ${data.service} (${data.name})`;
+    const body = [
+      `Hello Sojworld International Logistics LTD,`,
+      ``,
+      `Name: ${data.name}`,
+      `Phone: ${data.phone}`,
+      `Email: ${data.email}`,
+      `Service: ${data.service}`,
+      `Message: ${data.message}`,
+    ].join('\n');
+    return `${COMPANY_INFO.emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   return (
     <PageShell>
       {/* Header */}
@@ -80,7 +94,7 @@ export default function ContactPage() {
         </h1>
         <p className="mt-4 text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
           Reach {COMPANY_INFO.name} directly for cargo scheduling, freight forwarding,
-          warehousing, commercial merchandise supply, and shipment enquiries.
+          warehousing, general merchandise, and shipment enquiries.
         </p>
       </section>
 
@@ -126,6 +140,22 @@ export default function ContactPage() {
                       </a>
                     ))}
                   </div>
+                </div>
+              </div>
+              <div className="flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-[10px] bg-[#0879D1]/10 text-[#0879D1] flex items-center justify-center shrink-0">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#0879D1]">
+                    Email Address
+                  </p>
+                  <a
+                    href={COMPANY_INFO.emailHref}
+                    className="mt-1 inline-block text-sm sm:text-base font-semibold text-[#09264A] hover:text-[#0879D1] break-all"
+                  >
+                    {COMPANY_INFO.email}
+                  </a>
                 </div>
               </div>
             </div>
@@ -301,6 +331,13 @@ export default function ContactPage() {
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Send Enquiry via WhatsApp</span>
+                    </a>
+                    <a
+                      href={buildEmailLink(validatedSummary)}
+                      className="inline-flex items-center gap-2 bg-[#0879D1] hover:bg-[#09264A] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-[8px] transition-colors"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Send via Email</span>
                     </a>
                     {COMPANY_INFO.phones.map((item) => (
                       <a

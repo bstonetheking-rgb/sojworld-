@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Clock,
   Phone,
+  Mail,
   Package,
   Truck,
   ShieldCheck,
@@ -221,6 +222,15 @@ export default function TrackingPage() {
                   className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-[8px] transition-colors"
                 >
                   <span>Verify via WhatsApp</span>
+                </a>
+                <a
+                  href={`${COMPANY_INFO.emailHref}?subject=${encodeURIComponent(
+                    `Shipment Tracking Check: ${lookupResult.reference}`
+                  )}`}
+                  className="inline-flex items-center gap-2 bg-[#0879D1] hover:bg-[#09264A] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-[8px] transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>Email Dispatch</span>
                 </a>
                 {COMPANY_INFO.phones.map((item) => (
                   <a

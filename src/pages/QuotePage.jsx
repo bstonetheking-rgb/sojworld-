@@ -6,6 +6,7 @@ import {
   ChevronRight,
   MessageCircle,
   Phone,
+  Mail,
   FileSpreadsheet,
 } from 'lucide-react';
 import PageShell from '../components/PageShell';
@@ -25,7 +26,7 @@ const INITIAL_QUOTE = {
 
 const CARGO_TYPES = [
   'General Commercial Goods',
-  'Wholesale & Retail Merchandise',
+  'General Merchandise',
   'Warehoused Inventory / Palletized Stock',
   'Containerized Cargo (FCL / LCL)',
   'Industrial Machinery & Equipment',
@@ -114,6 +115,26 @@ export default function QuotePage() {
       .filter(Boolean)
       .join('\n');
     return `${COMPANY_INFO.whatsappBase}?text=${encodeURIComponent(text)}`;
+  };
+
+  const buildEmailQuoteLink = (data) => {
+    const subject = `Shipping Quote Request - ${data.shippingMethod} (${data.fullName})`;
+    const body = [
+      `Hello Sojworld International Logistics LTD,`,
+      ``,
+      `Full Name: ${data.fullName}`,
+      `Phone: ${data.phone}`,
+      `Email: ${data.email}`,
+      `Pickup Location: ${data.pickupLocation}`,
+      `Delivery Destination: ${data.deliveryDestination}`,
+      `Cargo Type: ${data.cargoType}`,
+      `Shipping Method: ${data.shippingMethod}`,
+      `Estimated Weight: ${data.estimatedWeight} kg`,
+      data.additionalInfo ? `Notes: ${data.additionalInfo}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+    return `${COMPANY_INFO.emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -376,6 +397,13 @@ export default function QuotePage() {
                       <MessageCircle className="w-4 h-4" />
                       <span>Submit Quote via WhatsApp</span>
                     </a>
+                    <a
+                      href={buildEmailQuoteLink(quoteSummary)}
+                      className="inline-flex items-center gap-2 bg-[#0879D1] hover:bg-[#09264A] text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-[8px] transition-colors"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Send Quote via Email</span>
+                    </a>
                     {COMPANY_INFO.phones.map((item) => (
                       <a
                         key={item.display}
@@ -400,7 +428,7 @@ export default function QuotePage() {
           </h2>
           <p className="text-sm text-[#09264A]/75 leading-relaxed">
             Need immediate rate guidance for urgent air cargo, FCL containers, road haulage,
-            warehousing, or commercial merchandise? Speak directly with {COMPANY_INFO.name}.
+            warehousing, or general merchandise? Speak directly with {COMPANY_INFO.name}.
           </p>
           <div className="rounded-[12px] bg-white border border-[#09264A]/10 p-5 space-y-3 text-sm">
             <div>
@@ -416,6 +444,15 @@ export default function QuotePage() {
                   </a>
                 ))}
               </div>
+            </div>
+            <div>
+              <span className="text-xs font-semibold uppercase text-[#0879D1]">Email</span>
+              <a
+                href={COMPANY_INFO.emailHref}
+                className="mt-0.5 block font-semibold text-[#09264A] hover:text-[#0879D1] break-all"
+              >
+                {COMPANY_INFO.email}
+              </a>
             </div>
             <div>
               <span className="text-xs font-semibold uppercase text-[#0879D1]">Office</span>

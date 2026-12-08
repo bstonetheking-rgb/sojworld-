@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, Target, Eye, ShieldCheck, CheckCircle2, MapPin, Phone } from 'lucide-react';
+import { ChevronRight, Target, Eye, ShieldCheck, CheckCircle2, MapPin, Phone, Mail } from 'lucide-react';
 import PageShell from '../components/PageShell';
 import SafeImage from '../components/SafeImage';
 import { COMPANY_INFO, IMAGES, WHY_CHOOSE_ITEMS } from '../data/logisticsData';
@@ -26,9 +26,9 @@ export default function AboutPage() {
             </h1>
             <p className="mt-5 text-sm sm:text-base text-white/80 leading-relaxed max-w-2xl">
               Sojworld International Logistics LTD is an international freight, cargo
-              transportation, warehousing, and commercial merchandise company headquartered in
-              Ibadan, Oyo State, Nigeria. We connect commercial enterprises, importers, exporters,
-              and individual shippers to reliable air, ocean, road, storage, and supply networks.
+              transportation, warehousing, and general merchandise company headquartered in Ibadan,
+              Oyo State, Nigeria. We connect commercial enterprises, importers, exporters, and
+              individual shippers to reliable air, ocean, road, storage, and supply networks.
             </p>
           </div>
 
@@ -80,13 +80,13 @@ export default function AboutPage() {
               Operating from Road 4, Oreofe Estate, Elewi Odo, Lagelu, Iwo Road, Monatan, Akobo,
               Ibadan, Oyo State, Nigeria, Sojworld International Logistics LTD coordinates domestic
               and cross-border freight movements across air, ocean, and overland channels,
-              complemented by organized commercial warehousing and wholesale merchandise supply.
+              complemented by organized warehousing and general merchandise supply.
             </p>
             <p className="mt-4 text-sm sm:text-base text-[#09264A]/80 leading-relaxed">
               Whether a client requires a single urgent air parcel, consolidated ocean container
-              capacity, full container load shipping, secure warehouse storage, commercial
-              merchandise sourcing, or dedicated regional trucking, our operations focus on
-              discipline, documentation accuracy, and timely delivery.
+              capacity, full container load shipping, secure warehouse storage, general merchandise
+              supply, or dedicated regional trucking, our operations focus on discipline,
+              documentation accuracy, and timely delivery.
             </p>
           </div>
         </div>
@@ -196,6 +196,15 @@ export default function AboutPage() {
                 </a>
               ))}
             </div>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <Mail className="w-4 h-4 text-[#0879D1] shrink-0" />
+            <a
+              href={COMPANY_INFO.emailHref}
+              className="font-semibold hover:text-[#0879D1] break-all"
+            >
+              {COMPANY_INFO.email}
+            </a>
           </div>
         </div>
         <Link

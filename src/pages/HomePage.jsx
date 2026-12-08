@@ -9,6 +9,7 @@ import {
   Truck,
   Phone,
   MapPin,
+  Mail,
   Crosshair,
 } from 'lucide-react';
 import PageShell from '../components/PageShell';
@@ -27,7 +28,7 @@ const SOLUTION_SLUGS = [
   'road-transportation',
   'cargo-handling',
   'warehousing-distribution',
-  'merchandise-supply',
+  'general-merchandise',
 ];
 
 export default function HomePage() {
@@ -384,6 +385,15 @@ export default function HomePage() {
                     </a>
                   ))}
                 </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="w-5 h-5 text-[#0879D1] shrink-0" />
+                <a
+                  href={COMPANY_INFO.emailHref}
+                  className="font-semibold text-[#09264A] hover:text-[#0879D1] break-all"
+                >
+                  {COMPANY_INFO.email}
+                </a>
               </div>
             </div>
           </div>
