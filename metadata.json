@@ -1,0 +1,6 @@
+{
+  "name": "SOJWORLD INTERNATIONAL LOGISTICS LTD",
+  "description": "Fast, dependable, and secure international air, ocean, and road cargo transportation and freight forwarding solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
